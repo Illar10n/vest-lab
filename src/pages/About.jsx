@@ -37,7 +37,7 @@ const contacts = [
   },
   {
     label: 'Steam',
-    value: 'https://steamcommunity.com/id/VeST_13/',
+    value: 'VeST',
     href: 'https://steamcommunity.com/id/VeST_13/',
     icon: Gamepad2,
   },
