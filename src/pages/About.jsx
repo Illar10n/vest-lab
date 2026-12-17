@@ -6,7 +6,6 @@ import {
   Gamepad2,
   Send,
   Mail,
-  FolderGit2,
   CheckCircle2,
   Sparkles,
 } from 'lucide-react';
@@ -37,10 +36,10 @@ const contacts = [
     icon: Send,
   },
   {
-    label: 'GitHub',
-    value: 'github.com/Illar10n',
-    href: 'https://github.com/Illar10n',
-    icon: FolderGit2,
+    label: 'Steam',
+    value: 'https://steamcommunity.com/id/VeST_13/',
+    href: 'https://steamcommunity.com/id/VeST_13/',
+    icon: Gamepad2,
   },
   {
     label: 'Email',
