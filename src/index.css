@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lab-bg: #0b0e14;
+  --color-lab-surface: #131823;
+  --color-lab-accent: #2dd4bf; /* бирюзовый акцент */
+  --color-lab-amber: #f59e0b;  /* теплый акцент */
+}
+
+body {
+  background-color: var(--color-lab-bg);
+  color: #e2e8f0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
