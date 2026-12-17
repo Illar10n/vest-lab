@@ -5,8 +5,8 @@ import { FlaskConical, Menu, X } from 'lucide-react';
 const navLinks = [
   { to: '/', label: 'Главная' },
   { to: '/games', label: 'Игры' },
-  { to: '/comics', label: 'Комиксы' },
-  { to: '/gallery', label: 'Арты' },
+  { to: '/books', label: 'Книги' },
+  { to: '/blog', label: 'Блог' },
   { to: '/about', label: 'О проекте' },
 ];
 

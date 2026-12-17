@@ -20,8 +20,8 @@ export default function Home() {
         <div className="relative z-10 max-w-2xl">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-lab-accent/30 bg-lab-accent/10 px-3 py-1 text-xs font-medium text-lab-accent">
             <Sparkles size={14} />
-            <span>Творческая лаборатория</span>
-          </div>
+          <span>От игрока — игрокам. От читателя — читателям.</span>
+        </div>
 
           <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
             Добро пожаловать в <span className="text-lab-accent">Vest-Lab</span>
@@ -51,7 +51,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Направления (Игры / Комиксы / Арты) */}
+      {/* Направления (Игры / Книги) */}
       <section className="space-y-6">
         <h2 className="text-2xl font-bold text-white">Разделы лаборатории</h2>
 
