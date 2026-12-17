@@ -3,12 +3,38 @@
 @theme {
   --color-lab-bg: #0b0e14;
   --color-lab-surface: #131823;
-  --color-lab-accent: #2dd4bf; /* бирюзовый акцент */
-  --color-lab-amber: #f59e0b;  /* теплый акцент */
+  --color-lab-accent: var(--lab-accent);
+  --color-lab-amber: #f59e0b;
+}
+
+/* Базовая тема (Главная, Блог, О проекте) */
+:root {
+  --lab-accent: #2dd4bf; /* бирюзовый */
+}
+
+/* Игры */
+[data-theme='games'] {
+  --lab-accent: #a78bfa; /* фиолетовый */
+}
+
+/* Книги */
+[data-theme='books'] {
+  --lab-accent: #f59e0b; /* янтарно-оранжевый */
+}
+
+/* Галерея / Арты */
+[data-theme='gallery'] {
+  --lab-accent: #fb7185; /* кораллово-розовый */
 }
 
 body {
   background-color: var(--color-lab-bg);
   color: #e2e8f0;
   font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Плавный переход акцента по всему сайту */
+header, footer, main, a, button, span, h1, h2, h3, div {
+  transition-property: color, background-color, border-color, box-shadow, ring-color;
+  transition-duration: 300ms;
 }

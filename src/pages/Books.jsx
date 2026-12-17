@@ -3,7 +3,7 @@ import { BookOpen, ArrowLeft, ChevronRight, Feather } from 'lucide-react';
 import { books, bookStatuses } from '../data/books';
 
 const statusBadgeStyle = {
-  'Написание': 'bg-lab-amber/15 text-lab-amber ring-lab-amber/30',
+  'Написание': 'bg-lab-accent/15 text-lab-accent ring-lab-accent/30',
   'Завершена': 'bg-emerald-500/15 text-emerald-300 ring-emerald-500/30',
   'Черновик': 'bg-slate-500/20 text-slate-300 ring-slate-400/30',
 };
@@ -60,7 +60,7 @@ export default function Books() {
 
         <div className="grid gap-8 md:grid-cols-[240px_1fr]">
           {/* Обложка */}
-          <div className="flex h-80 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-lab-amber/15 via-lab-surface to-lab-accent/10">
+          <div className="flex h-80 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-lab-accent/15 via-lab-surface to-lab-accent/10">
             {selectedBook.cover ? (
               <img
                 src={selectedBook.cover}
@@ -68,7 +68,7 @@ export default function Books() {
                 className="h-full w-full object-cover"
               />
             ) : (
-              <BookOpen size={56} className="text-lab-amber/50" />
+              <BookOpen size={56} className="text-lab-accent/50" />
             )}
           </div>
 
@@ -163,9 +163,9 @@ export default function Books() {
           <article
             key={book.id}
             onClick={() => setSelectedBook(book)}
-            className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/10 bg-lab-surface transition-all hover:-translate-y-1 hover:border-lab-amber/40 sm:flex-row"
+            className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/10 bg-lab-surface transition-all hover:-translate-y-1 hover:border-lab-accent/40 sm:flex-row"
           >
-            <div className="flex h-44 shrink-0 items-center justify-center bg-gradient-to-br from-lab-amber/15 via-lab-bg to-lab-accent/10 sm:h-auto sm:w-44">
+            <div className="flex h-44 shrink-0 items-center justify-center bg-gradient-to-br from-lab-accent/15 via-lab-bg to-lab-accent/10 sm:h-auto sm:w-44">
               {book.cover ? (
                 <img
                   src={book.cover}
@@ -175,7 +175,7 @@ export default function Books() {
               ) : (
                 <BookOpen
                   size={40}
-                  className="text-slate-600 transition-colors group-hover:text-lab-amber"
+                  className="text-slate-600 transition-colors group-hover:text-lab-accent"
                 />
               )}
             </div>
@@ -192,7 +192,7 @@ export default function Books() {
                 <span className="text-xs text-slate-500">{book.year}</span>
               </div>
 
-              <h2 className="text-xl font-bold text-white transition-colors group-hover:text-lab-amber">
+              <h2 className="text-xl font-bold text-white transition-colors group-hover:text-lab-accent">
                 {book.title}
               </h2>
               <p className="mt-1 text-xs text-slate-400">{book.genre}</p>
@@ -205,7 +205,7 @@ export default function Books() {
                 <span className="text-slate-400">
                   Глав: {book.chapters.length}
                 </span>
-                <span className="font-semibold text-lab-amber">
+                <span className="font-semibold text-lab-accent">
                   Открыть книгу →
                 </span>
               </div>
