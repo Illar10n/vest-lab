@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Gamepad2, BookOpen, Palette, Sparkles } from 'lucide-react';
 import { featuredWorks, hubSections } from '../data/featured';
+import { games } from '../data/games';
+import { ProgressBar } from '../components/ProgressBar';
+import { getAverageProgress } from '../utils/progress';
 
 const iconMap = {
   Gamepad2,
@@ -8,7 +11,18 @@ const iconMap = {
   Palette,
 };
 
+const statusBadgeStyle = {
+  'Релиз': 'bg-emerald-500/15 text-emerald-300 ring-emerald-500/30',
+  'Демо': 'bg-lab-amber/15 text-lab-amber ring-lab-amber/30',
+  'В разработке': 'bg-lab-accent/15 text-lab-accent ring-lab-accent/30',
+};
+
 export default function Home() {
+  // Берём первую актуальную игру из games.js
+  const featuredGame = games[0];
+  // Оставляем остальные избранные работы (кроме старой заглушки игры)
+  const otherFeaturedWorks = featuredWorks.filter((item) => item.category !== 'Игра');
+
   return (
     <div className="space-y-16 py-4">
       {/* Hero-секция (Визитка) */}
@@ -20,15 +34,15 @@ export default function Home() {
         <div className="relative z-10 max-w-2xl">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-lab-accent/30 bg-lab-accent/10 px-3 py-1 text-xs font-medium text-lab-accent">
             <Sparkles size={14} />
-          <span>От игрока — игрокам. От читателя — читателям.</span>
-        </div>
+            <span>От игрока — игрокам. От читателя — читателям.</span>
+          </div>
 
           <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
             Добро пожаловать в <span className="text-lab-accent">Vest-Lab</span>
           </h1>
 
           <p className="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg">
-            Личный архив и мастерская: здесь собираются авторские игры, главы комиксов,
+            Личный архив и мастерская: здесь собираются авторские игры, главы книг,
             концепт-арты и творческие эксперименты.
           </p>
 
@@ -51,7 +65,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Направления (Игры / Книги) */}
+      {/* Направления (Игры / Книги / Арты) */}
       <section className="space-y-6">
         <h2 className="text-2xl font-bold text-white">Разделы лаборатории</h2>
 
@@ -91,7 +105,72 @@ export default function Home() {
         </div>
 
         <div className="grid gap-5 md:grid-cols-3">
-          {featuredWorks.map((item) => (
+          {/* Полноценная карточка игры из games.js */}
+          {featuredGame && (
+            <Link
+              to={`/games/${encodeURIComponent(featuredGame.id)}`}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-lab-surface transition-all hover:-translate-y-1 hover:border-lab-accent/40"
+            >
+              {/* Обложка 16:9 */}
+              <div className="relative flex aspect-video w-full items-center justify-center overflow-hidden bg-gradient-to-br from-lab-accent/15 via-lab-bg to-lab-amber/10">
+                {featuredGame.cover ? (
+                  <img
+                    src={featuredGame.cover}
+                    alt={featuredGame.title}
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                ) : (
+                  <Gamepad2
+                    size={44}
+                    className="text-slate-600 transition-colors group-hover:text-lab-accent"
+                  />
+                )}
+                <span
+                  className={`absolute left-3 top-3 rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ${
+                    statusBadgeStyle[featuredGame.status] || 'bg-white/10 text-white'
+                  }`}
+                >
+                  {featuredGame.status}
+                </span>
+              </div>
+
+              {/* Инфо */}
+              <div className="flex flex-1 flex-col p-5">
+                <div className="mb-1 flex items-center justify-between gap-2 text-xs">
+                  <span className="text-slate-400">{featuredGame.genre}</span>
+                  <span className="text-slate-500">{featuredGame.year}</span>
+                </div>
+
+                <h3 className="text-lg font-bold text-white transition-colors group-hover:text-lab-accent">
+                  {featuredGame.title}
+                </h3>
+
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-400">
+                  {featuredGame.shortDescription}
+                </p>
+
+                {featuredGame.progress && (
+                  <div className="mt-4">
+                    <ProgressBar
+                      label="Готовность"
+                      value={getAverageProgress(featuredGame.progress)}
+                      size="sm"
+                    />
+                  </div>
+                )}
+
+                <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-xs">
+                  <span className="text-slate-400">{featuredGame.platform}</span>
+                  <span className="inline-flex items-center gap-1 font-semibold text-lab-accent">
+                    Подробнее <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </div>
+            </Link>
+          )}
+
+          {/* Остальные избранные работы */}
+          {otherFeaturedWorks.map((item) => (
             <Link
               key={item.id}
               to={item.to}

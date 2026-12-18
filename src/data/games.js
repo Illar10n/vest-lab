@@ -15,7 +15,11 @@ export const games = [
       'Целая вселенная с мрачной атмосферой и психологическим напряжением',
     ],
     tags: ['detective', 'horror', 'psychological thriller'],
-    cover: '',
+    cover: '/images/games/Not_Typing/main.png',
+    screenshots: [
+      '/images/games/Not_Typing/scr_1.png',
+      '/images/games/Not_Typing/scr_2.png'
+    ],
     progress: {
       story: 39,
       visuals: 28,
@@ -29,4 +33,4 @@ export const games = [
   },
 ];
 
-export const gameStatuses = ['Все', 'Релиз', 'Демо', 'В разработке'];
+export const gameStatuses = ['Все', 'Релиз', 'Демо', 'В разработке', 'В планах', 'Приостановлено'];

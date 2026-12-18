@@ -1,6 +1,16 @@
 import { useEffect } from 'react';
-import { X, ExternalLink, Download, Gamepad2, Monitor, Calendar, CheckCircle2 } from 'lucide-react';
-import { ProgressBar } from '../components/ProgressBar';
+import { Link } from 'react-router-dom';
+import {
+  X,
+  ExternalLink,
+  Download,
+  Gamepad2,
+  Monitor,
+  Calendar,
+  CheckCircle2,
+  ArrowRight,
+} from 'lucide-react';
+import { ProgressBar } from './ProgressBar';
 import { getAverageProgress } from '../utils/progress';
 
 export default function GameModal({ game, onClose }) {
@@ -20,7 +30,7 @@ export default function GameModal({ game, onClose }) {
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-white/15 bg-lab-surface shadow-2xl"
+        className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-white/15 bg-lab-surface shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Кнопка закрытия */}
@@ -33,7 +43,7 @@ export default function GameModal({ game, onClose }) {
         </button>
 
         {/* Обложка / заглушка */}
-        <div className="relative flex h-48 items-center justify-center bg-gradient-to-br from-lab-accent/20 via-lab-bg to-lab-amber/15">
+        <div className="relative flex aspect-video w-full items-center justify-center overflow-hidden bg-gradient-to-br from-lab-accent/20 via-lab-bg to-lab-amber/15">
           {game.cover ? (
             <img src={game.cover} alt={game.title} className="h-full w-full object-cover" />
           ) : (
@@ -76,30 +86,34 @@ export default function GameModal({ game, onClose }) {
               </ul>
             </div>
           )}
+
+          {/* Только общий прогресс-бар */}
           {game.progress && (
-            <div className="space-y-3 rounded-2xl border border-white/10 bg-lab-bg/60 p-4">
-              <div className="flex items-center justify-between">
-                <h3 className="text-sm font-semibold text-white">Прогресс разработки</h3>
-                <span className="text-xs font-semibold text-lab-accent">
-                  Общий: {getAverageProgress(game.progress)}%
-                </span>
-              </div>
-              <div className="grid gap-3 sm:grid-cols-2">
-                <ProgressBar label="Сюжет" value={game.progress.story} />
-                <ProgressBar label="Визуал" value={game.progress.visuals} />
-                <ProgressBar label="Геймплей" value={game.progress.gameplay} />
-                <ProgressBar label="Программирование" value={game.progress.programming} />
-              </div>
+            <div className="rounded-2xl border border-white/10 bg-lab-bg/60 p-4">
+              <ProgressBar
+                label="Общая готовность"
+                value={getAverageProgress(game.progress)}
+              />
             </div>
           )}
+
           {/* Кнопки действий */}
-          <div className="flex flex-wrap gap-3 pt-2">
-            {game.links.play ? (
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <Link
+              to={`/games/${encodeURIComponent(game.id)}`}
+              onClick={onClose}
+              className="inline-flex items-center gap-2 rounded-xl bg-lab-accent px-5 py-2.5 text-sm font-semibold text-lab-bg transition-colors hover:opacity-90"
+            >
+              Подробности
+              <ArrowRight size={16} />
+            </Link>
+
+            {game.links.play && game.links.play !== '#' ? (
               <a
                 href={game.links.play}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-lab-accent px-5 py-2.5 text-sm font-semibold text-lab-bg transition-colors hover:bg-teal-300"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
               >
                 <ExternalLink size={16} />
                 Играть
@@ -117,12 +131,6 @@ export default function GameModal({ game, onClose }) {
                 Скачать
               </a>
             ) : null}
-
-            {!game.links.play && !game.links.download && (
-              <span className="rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-slate-400">
-                Ссылки скоро появятся
-              </span>
-            )}
           </div>
         </div>
       </div>

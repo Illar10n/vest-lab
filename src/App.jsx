@@ -10,6 +10,7 @@ import Blog from './pages/Blog';
 import About from './pages/About';
 import News from './pages/News';
 import Roadmap from './pages/Roadmap';
+import GameDetails from './pages/GameDetails';
 
 const themeMap = {
   '/games': 'games',
@@ -21,7 +22,9 @@ function AppLayout() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const theme = themeMap[pathname] || '';
+    const theme = pathname.startsWith('/games')
+      ? 'games'
+      : themeMap[pathname] || '';
     if (theme) {
       document.documentElement.setAttribute('data-theme', theme);
     } else {
@@ -37,6 +40,7 @@ function AppLayout() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/games" element={<Games />} />
+          <Route path="/games/:gameId" element={<GameDetails />} />
           <Route path="/books" element={<Books />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/blog" element={<Blog />} />

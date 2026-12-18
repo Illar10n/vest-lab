@@ -8,6 +8,8 @@ import {
   Mail,
   CheckCircle2,
   Sparkles,
+  Star,
+  Heart,
 } from 'lucide-react';
 
 const directions = [
@@ -30,16 +32,16 @@ const directions = [
 
 const contacts = [
   {
-    label: 'Telegram',
-    value: '@soy_illarion',
-    href: 'https://t.me/soy_illarion',
-    icon: Send,
+    label: 'Boosty',
+    value: 'Поддержать подпиской',
+    href: 'https://boosty.to/vest_lab/donate',
+    icon: Star,
   },
   {
-    label: 'Steam',
-    value: 'VeST',
-    href: 'https://steamcommunity.com/id/VeST_13/',
-    icon: Gamepad2,
+    label: 'Донаты',
+    value: 'Поддержать развитие проектов',
+    href: 'https://www.donationalerts.com/r/dark_vest',
+    icon: Heart,
   },
   {
     label: 'Email',
@@ -111,14 +113,14 @@ export default function About() {
         </div>
       </section>
 
-      {/* Контакты и форма обратной связи */}
+      {/* Контакты, поддержка и форма обратной связи */}
       <section className="grid gap-8 lg:grid-cols-[1fr_1.2fr]">
-        {/* Контакты */}
+        {/* Контакты и поддержка */}
         <div className="space-y-4">
-          <h2 className="text-2xl font-bold text-white">Связаться</h2>
+          <h2 className="text-2xl font-bold text-white">Поддержать и связаться</h2>
           <p className="text-sm leading-relaxed text-slate-400">
-            Если хочешь обсудить проект, предложить идею, поделиться отзывом на книгу
-            или просто пообщаться — пиши в любой удобный канал.
+            Если нравятся проекты Vest-Lab — можешь поддержать развитие лаборатории
+            А для вопросов, идей и отзывов всегда открыта почта и форма справа.
           </p>
 
           <div className="space-y-3 pt-2">
@@ -156,7 +158,7 @@ export default function About() {
         <div className="rounded-3xl border border-white/10 bg-lab-surface p-6 sm:p-8">
           <h3 className="text-xl font-bold text-white">Написать сообщение</h3>
           <p className="mt-1 text-xs text-slate-400">
-            Пока работает в демо-режиме (без отправки на сервер).
+            Пока работает в демо-режиме.
           </p>
 
           {sent ? (

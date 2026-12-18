@@ -57,19 +57,16 @@ export default function Games() {
             className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/10 bg-lab-surface transition-all hover:-translate-y-1 hover:border-lab-accent/40"
           >
             {/* Превью */}
-            <div className="relative flex h-40 items-center justify-center bg-gradient-to-br from-lab-accent/15 via-lab-bg to-lab-amber/10">
-              {game.cover ? (
-                <img
-                  src={game.cover}
-                  alt={game.title}
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-              ) : (
-                <Gamepad2
-                  size={44}
-                  className="text-slate-600 transition-colors group-hover:text-lab-accent"
-                />
-              )}
+           <div className="relative flex aspect-video w-full items-center justify-center overflow-hidden bg-gradient-to-br from-lab-accent/20 via-lab-bg to-lab-amber/15">
+  {game.cover ? (
+    <img
+      src={game.cover}
+      alt={game.title}
+      className="h-full w-full object-cover"
+    />
+  ) : (
+    <Gamepad2 size={44} className="text-lab-accent/40" />
+  )}
               <span
                 className={`absolute left-3 top-3 rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ${
                   statusBadgeStyle[game.status] || 'bg-white/10 text-white'
