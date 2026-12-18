@@ -18,6 +18,11 @@ export const books = [
         content: `Глава в процессе написания.`,
       },
     ],
+    progress: {
+      story: 38,
+      visuals: 13,
+      writing: 41,
+    },
   },
   {
     id: 'assets-and-hearts',
@@ -38,6 +43,11 @@ export const books = [
         content: `Глава в процессе написания.`,
       },
     ],
+    progress: {
+      story: 12,
+      visuals: 18,
+      writing: 10,
+    },
   },
 ];
 

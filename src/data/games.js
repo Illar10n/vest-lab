@@ -16,6 +16,12 @@ export const games = [
     ],
     tags: ['detective', 'horror', 'psychological thriller'],
     cover: '',
+    progress: {
+      story: 39,
+      visuals: 28,
+      gameplay: 37,
+      programming: 14,
+    },
     links: {
       play: '#',
       download: '',

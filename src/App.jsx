@@ -8,6 +8,8 @@ import Books from './pages/Books';
 import Gallery from './pages/Gallery';
 import Blog from './pages/Blog';
 import About from './pages/About';
+import News from './pages/News';
+import Roadmap from './pages/Roadmap';
 
 const themeMap = {
   '/games': 'games',
@@ -38,6 +40,8 @@ function AppLayout() {
           <Route path="/books" element={<Books />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/blog" element={<Blog />} />
+          <Route path="/news" element={<News />} />
+          <Route path="/roadmap" element={<Roadmap />} />
           <Route path="/about" element={<About />} />
         </Routes>
       </main>

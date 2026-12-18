@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 import { X, ExternalLink, Download, Gamepad2, Monitor, Calendar, CheckCircle2 } from 'lucide-react';
+import { ProgressBar } from '../components/ProgressBar';
+import { getAverageProgress } from '../utils/progress';
 
 export default function GameModal({ game, onClose }) {
   useEffect(() => {
@@ -74,7 +76,22 @@ export default function GameModal({ game, onClose }) {
               </ul>
             </div>
           )}
-
+          {game.progress && (
+            <div className="space-y-3 rounded-2xl border border-white/10 bg-lab-bg/60 p-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-semibold text-white">Прогресс разработки</h3>
+                <span className="text-xs font-semibold text-lab-accent">
+                  Общий: {getAverageProgress(game.progress)}%
+                </span>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <ProgressBar label="Сюжет" value={game.progress.story} />
+                <ProgressBar label="Визуал" value={game.progress.visuals} />
+                <ProgressBar label="Геймплей" value={game.progress.gameplay} />
+                <ProgressBar label="Программирование" value={game.progress.programming} />
+              </div>
+            </div>
+          )}
           {/* Кнопки действий */}
           <div className="flex flex-wrap gap-3 pt-2">
             {game.links.play ? (

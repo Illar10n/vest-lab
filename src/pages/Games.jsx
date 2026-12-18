@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Gamepad2, ArrowUpRight } from 'lucide-react';
 import { games, gameStatuses } from '../data/games';
 import GameModal from '../components/GameModal';
+import { ProgressBar } from '../components/ProgressBar';
+import { getAverageProgress } from '../utils/progress';
 
 const statusBadgeStyle = {
   'Релиз': 'bg-emerald-500/15 text-emerald-300 ring-emerald-500/30',
@@ -91,7 +93,15 @@ export default function Games() {
               <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-400">
                 {game.shortDescription}
               </p>
-
+              {game.progress && (
+                <div className="mt-4">
+                  <ProgressBar
+                    label="Готовность"
+                    value={getAverageProgress(game.progress)}
+                    size="sm"
+                  />
+                </div>
+              )}
               <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-xs">
                 <span className="text-slate-400">{game.platform}</span>
                 <span className="inline-flex items-center gap-1 font-semibold text-lab-accent">

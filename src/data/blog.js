@@ -25,4 +25,4 @@ export const posts = [
 },
 ];
 
-export const blogCategories = ['Все', 'Девлог', 'Новости', 'Игры', 'Книги', 'Полезное', 'Лор', 'Статьи'];
+export const blogCategories = ['Все', 'Девлог', 'Статьи', 'Игры', 'Книги', 'Полезное', 'Лор'];

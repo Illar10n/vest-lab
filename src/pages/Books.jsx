@@ -1,6 +1,9 @@
 import { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { BookOpen, ArrowLeft, ChevronRight, Feather } from 'lucide-react';
 import { books, bookStatuses } from '../data/books';
+import { ProgressBar } from '../components/ProgressBar';
+import { getAverageProgress } from '../utils/progress';
 
 const statusBadgeStyle = {
   'Написание': 'bg-lab-accent/15 text-lab-accent ring-lab-accent/30',
@@ -9,8 +12,14 @@ const statusBadgeStyle = {
 };
 
 export default function Books() {
+  const location = useLocation();
   const [activeStatus, setActiveStatus] = useState('Все');
-  const [selectedBook, setSelectedBook] = useState(null);
+  const [selectedBook, setSelectedBook] = useState(() => {
+    if (location.state?.bookId) {
+      return books.find((b) => b.id === location.state.bookId) || null;
+    }
+    return null;
+  });
   const [activeChapter, setActiveChapter] = useState(null);
 
   const filteredBooks =
@@ -104,7 +113,21 @@ export default function Books() {
                 </span>
               ))}
             </div>
-
+            {selectedBook.progress && (
+              <div className="max-w-xl space-y-3 rounded-2xl border border-white/10 bg-lab-surface p-4">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-sm font-semibold text-white">Прогресс работы</h2>
+                    <span className="text-xs font-semibold text-lab-accent">
+                      Общий: {getAverageProgress(selectedBook.progress)}%
+                    </span>
+                  </div>
+                <div className="space-y-3">
+                  <ProgressBar label="Сюжет" value={selectedBook.progress.story} />
+                  <ProgressBar label="Визуал" value={selectedBook.progress.visuals} />
+                  <ProgressBar label="Написание" value={selectedBook.progress.writing} />
+                </div>
+              </div>
+            )}
             {/* Список глав */}
             <div className="space-y-3 pt-4">
               <h2 className="text-lg font-semibold text-white">Главы</h2>
@@ -200,7 +223,15 @@ export default function Books() {
               <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-300">
                 {book.shortDescription}
               </p>
-
+              {book.progress && (
+                <div className="mt-4">
+                  <ProgressBar
+                    label="Готовность"
+                    value={getAverageProgress(book.progress)}
+                    size="sm"
+                  />
+                </div>
+              )}
               <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-xs">
                 <span className="text-slate-400">
                   Глав: {book.chapters.length}
