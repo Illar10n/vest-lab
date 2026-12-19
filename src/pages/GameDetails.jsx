@@ -54,10 +54,16 @@ export default function GameDetails() {
   useEffect(() => {
     if (lightboxIndex === null) return;
 
+    const total = viewerImages.length;
+
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft' && viewerImages.length > 1) showPrev();
-      if (e.key === 'ArrowRight' && viewerImages.length > 1) showNext();
+      if (e.key === 'Escape') {
+        setLightboxIndex(null);
+      } else if (e.key === 'ArrowLeft' && total > 1) {
+        setLightboxIndex((prev) => (prev === 0 ? total - 1 : prev - 1));
+      } else if (e.key === 'ArrowRight' && total > 1) {
+        setLightboxIndex((prev) => (prev === total - 1 ? 0 : prev + 1));
+      }
     };
 
     window.addEventListener('keydown', handleKeyDown);
