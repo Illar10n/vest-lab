@@ -7,7 +7,6 @@ import {
   Gamepad2,
   Monitor,
   Calendar,
-  CheckCircle2,
   ArrowRight,
 } from 'lucide-react';
 import { ProgressBar } from './ProgressBar';
@@ -69,23 +68,11 @@ export default function GameModal({ game, onClose }) {
             </div>
           </div>
 
-          <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
-            {game.fullDescription}
+          <p className="whitespace-pre-line text-sm leading-relaxed text-slate-300 sm:text-base">
+            {game.shortDescription}
           </p>
 
-          {game.features?.length > 0 && (
-            <div className="space-y-2">
-              <h3 className="text-sm font-semibold text-white">Особенности:</h3>
-              <ul className="space-y-1.5">
-                {game.features.map((feature, idx) => (
-                  <li key={idx} className="flex items-center gap-2 text-sm text-slate-300">
-                    <CheckCircle2 size={15} className="shrink-0 text-lab-accent" />
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+         
 
           {/* Только общий прогресс-бар */}
           {game.progress && (

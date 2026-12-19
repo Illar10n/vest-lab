@@ -139,7 +139,7 @@ export default function GameDetails() {
               </div>
             </div>
 
-            <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
+            <p className="whitespace-pre-line text-sm leading-relaxed text-slate-300 sm:text-base">
               {game.fullDescription}
             </p>
 
